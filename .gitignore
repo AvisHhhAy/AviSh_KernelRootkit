@@ -1,0 +1,35 @@
+# Visual Studio folders/files
+.vs/
+*.suo
+*.user
+*.VC.db
+*.log
+*.obj
+*.exe
+*.pdb
+*.idb
+*.ipch
+*.aps
+*.ncb
+*.sdf
+*.opensdf
+*.tlog
+*.ilk
+*.cache
+*.iobj
+*.ipdb
+*.class
+*.psess
+*.vsp
+*.vspscc
+
+# Build output
+Debug/
+Release/
+x64/
+bin/
+obj/
+
+# Others
+*.nupkg
+*.vscode/
