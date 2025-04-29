@@ -1,0 +1,62 @@
+;
+; kernelRootkit.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System ; TODO: specify appropriate Class
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318} ; TODO: specify appropriate ClassGuid
+Provider    = %ManufacturerName%
+CatalogFile = kernelRootkit.cat
+DriverVer   = ; TODO: set DriverVer in stampinf property pages
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+kernelRootkit.sys  = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NT$ARCH$.10.0...16299]
+%kernelRootkit.DeviceDesc% = kernelRootkit_Device, Root\kernelRootkit ; TODO: edit hw-id
+
+[kernelRootkit_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+kernelRootkit.sys
+
+;-------------- Service installation
+[kernelRootkit_Device.NT.Services]
+AddService = kernelRootkit,%SPSVCINST_ASSOCSERVICE%, kernelRootkit_Service_Inst
+
+; -------------- kernelRootkit driver install sections
+[kernelRootkit_Service_Inst]
+DisplayName    = %kernelRootkit.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\kernelRootkit.sys
+
+[kernelRootkit_Device.NT.Wdf]
+KmdfService = kernelRootkit, kernelRootkit_wdfsect
+
+[kernelRootkit_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName = "<Your manufacturer name>" ;TODO: Replace with your manufacturer name
+DiskName = "kernelRootkit Installation Disk"
+kernelRootkit.DeviceDesc = "kernelRootkit Device"
+kernelRootkit.SVCDESC = "kernelRootkit Service"
