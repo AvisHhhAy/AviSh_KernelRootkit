@@ -30,7 +30,7 @@ NTSTATUS GetSSDTFunctionAddress(_In_ ULONG index, _In_ ULONG64 SdtBase, _Out_ PU
         return STATUS_NOT_FOUND;
 
     PULONG32 ServiceTable = ((PKSERVICE_DESCRIPTOR_TABLE)SdtBase)->ServiceTableBase;
-    DWORD relative = ServiceTable[index*sizeof(DWORD)];
+    DWORD relative = ServiceTable[index -1];
     relative >>= 4;
 
     *functionAddress = (ULONG64)ServiceTable + (ULONG64)relative;
