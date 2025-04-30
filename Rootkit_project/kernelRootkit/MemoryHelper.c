@@ -27,6 +27,21 @@ NTSTATUS GetKernelBase(PULONG pSize , PVOID *pBase )
     return STATUS_SUCCESS;
 }
 
+
+//VOID DisableWP()
+//{
+//    __writecr0(__readcr0() & ~0x10000);
+//    _disable();
+//}
+//
+//
+//VOID EnableWP()
+//{
+//    _enable();
+//    __writecr0(__readcr0() | 0x10000);
+//}
+
+
 //UNICODE_STRING funcName;
 //RtlInitUnicodeString(&funcName, L"KiService");
 //PVOID funcAddr = MmGetSystemRoutineAddress(&funcName);

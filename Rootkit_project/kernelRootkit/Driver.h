@@ -22,6 +22,7 @@ Environment:
 # include "trace.h"
 # include "ioctl.h"
 # include "dkom.h"
+# include "SSDT.h" 
 EXTERN_C_START
 
 

@@ -63,6 +63,8 @@ the syscall numbers for 1809 match the ones for windows 10 21H2/22H2
 #define SYSTEM_IDLE_PROCESS_ID 0x0
 #define SYSTEM_PROCESS_ID 0x04
 
+#define SERVICE_DESCRIPTOR_TABLE_RVA 0x4DC880
+#define SERVICE_DESCRIPTOR_TABLE_SHADOW_RVA 0x4C5980
 
 typedef struct _EX_FAST_REF {
 	PVOID Object;
@@ -608,7 +610,7 @@ typedef struct _PS_PROTECTION
 
 
 typedef struct _KSERVICE_DESCRIPTOR_TABLE {
-	PULONG64 ServiceTableBase;    // Base address of the SSDT array (array of offsets)
+	PULONG32 ServiceTableBase;    // Base address of the SSDT array (array of offsets)
 	PULONG64 ServiceCounterTableBase; // (Optional) Counter table, not used much
 	ULONG64 NumberOfServices;     // Total number of services
 	PCHAR ArgumentTableBase;      // Array of argument counts
@@ -625,14 +627,14 @@ typedef struct _KSERVICE_DESCRIPTOR_TABLE {
 
 
 typedef struct _SHORTENEDACTEPROCESS {
-	
-		UCHAR Reserved1[0x2e0];
-		PVOID UniqueProcessId;                    // +0x2e0
-		LIST_ENTRY ActiveProcessLinks;            // +0x2e8
-		UCHAR Reserved2[0x168];                   // Padding from 0x2f0 to 0x450
-		CHAR ImageFileName[15];                   // +0x450
-		UCHAR PriorityClass;                      // +0x45F
-	
+
+	UCHAR Reserved1[0x2e0];
+	PVOID UniqueProcessId;                    // +0x2e0
+	LIST_ENTRY ActiveProcessLinks;            // +0x2e8
+	UCHAR Reserved2[0x168];                   // Padding from 0x2f0 to 0x450
+	CHAR ImageFileName[15];                   // +0x450
+	UCHAR PriorityClass;                      // +0x45F
+
 
 } SHORTENEDACTEPROCESS, * PSHORTENEDACTEPROCESS;
 

@@ -26,6 +26,7 @@
     <ClCompile Include="Driver.c" />
     <ClCompile Include="MemoryHelper.c" />
     <ClCompile Include="ProcessHider.c" />
+    <ClCompile Include="SSDT.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="defenitions.h" />
@@ -35,6 +36,7 @@
     <ClInclude Include="MemoryHelper.h" />
     <ClInclude Include="ProcessHider.h" />
     <ClInclude Include="Public.h" />
+    <ClInclude Include="SSDT.h" />
     <ClInclude Include="Trace.h" />
   </ItemGroup>
   <ItemGroup>
