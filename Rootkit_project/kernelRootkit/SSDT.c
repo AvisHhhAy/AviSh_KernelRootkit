@@ -21,7 +21,7 @@ NTSTATUS GetSsdtsBase(_Out_ PULONG64 SdtsBase) {
 	return STATUS_SUCCESS;
 }
 
-extern PVOID g_OriginalFunction; 
+
 
 
 NTSTATUS GetSSDTFunctionAddress(_In_ ULONG index, _In_ ULONG64 SdtBase, _Out_ PULONG64 functionAddress)
@@ -38,24 +38,21 @@ NTSTATUS GetSSDTFunctionAddress(_In_ ULONG index, _In_ ULONG64 SdtBase, _Out_ PU
 }
 
 
-//NTSTATUS HookSSDTEntry(ULONG index, PVOID newFunction, ULONG64 SdtBase)
-//{
-//    if (!SdtBase || !newFunction)
-//        return STATUS_INVALID_PARAMETER;
-//
-//    ULONG64 newOffset = ((ULONG64)newFunction - (ULONG64)SdtBase);
-//    DWORD TableNewOffset = (DWORD)(newOffset << 4); // Store as << 4 (reverse of sar 4)
-//
-//    DisableWP(); // You must implement DisableWP/EnableWP
-//    PULONG64 Servicetable = ((PKSERVICE_DESCRIPTOR_TABLE)SdtBase)->ServiceTableBase;
-//
-//    // Save original function before hooking
-//    DWORD orig = Servicetable[index*sizeof(DWORD)];
-//    g_OriginalFunction = (PUCHAR)SdtBase + (orig >> 4);
-//
-//    Servicetable[index*sizeof(DWORD)] = newOffset;
-//    EnableWP();
-//
-//    return TRUE;
-//}
-//
+NTSTATUS HookSSDTEntry(ULONG index, PVOID newFunction, ULONG64 SdtBase)
+{
+    if (!SdtBase || !newFunction)
+        return STATUS_INVALID_PARAMETER;
+
+    ULONG64 newOffset = ((ULONG64)newFunction - (ULONG64)SdtBase);
+    DWORD TableNewOffset = (DWORD)(newOffset << 4); // Store as << 4 (reverse of sar 4)
+   
+    PULONG32 Servicetable = ((PKSERVICE_DESCRIPTOR_TABLE)SdtBase)->ServiceTableBase;
+
+    
+    EnableWP();
+    Servicetable[index-1] = TableNewOffset;
+    DisableWP();
+
+    return TRUE;
+}
+

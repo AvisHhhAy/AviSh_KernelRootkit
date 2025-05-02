@@ -621,7 +621,7 @@ typedef struct _KSERVICE_DESCRIPTOR_TABLE {
 //    PVOID SystemInformation,
 //    ULONG SystemInformationLength,
 //    PULONG ReturnLength
-//); add to ntifs.h
+//); 
 
 
 
