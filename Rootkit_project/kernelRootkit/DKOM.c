@@ -21,11 +21,7 @@ NTSTATUS DKHidingProcess(ULONG64 pId, BOOL isStrict) {
     LIST_ENTRY* nextList = NULL;
     NTSTATUS status = STATUS_NOT_FOUND;
 
-   /* PACTEPROCESS currentProcess = (PACTEPROCESS)PsInitialSystemProcess;
-    if (!MmIsAddressValid(currentProcess)) {
-        DbgPrint("Invalid PsInitialSystemProcess\n");
-        return STATUS_UNSUCCESSFUL;
-    }*/
+   
 
     LIST_ENTRY* lastProcessFLink = (LIST_ENTRY*)&((PSHORTENEDACTEPROCESS)PsInitialSystemProcess)->ActiveProcessLinks;
     if (!MmIsAddressValid(lastProcessFLink)) {

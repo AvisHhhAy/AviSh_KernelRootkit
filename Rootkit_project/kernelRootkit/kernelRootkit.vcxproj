@@ -24,6 +24,7 @@
   <ItemGroup>
     <ClCompile Include="DKOM.c" />
     <ClCompile Include="Driver.c" />
+    <ClCompile Include="keyLogger.c" />
     <ClCompile Include="MemoryHelper.c" />
     <ClCompile Include="ProcessHider.c" />
     <ClCompile Include="SSDT.c" />
@@ -33,9 +34,9 @@
     <ClInclude Include="dkom.h" />
     <ClInclude Include="Driver.h" />
     <ClInclude Include="ioctl.h" />
+    <ClInclude Include="keyLogger.h" />
     <ClInclude Include="MemoryHelper.h" />
     <ClInclude Include="ProcessHider.h" />
-    <ClInclude Include="Public.h" />
     <ClInclude Include="SSDT.h" />
     <ClInclude Include="Trace.h" />
   </ItemGroup>
@@ -114,6 +115,9 @@
     <DriverSign>
       <FileDigestAlgorithm>sha256</FileDigestAlgorithm>
     </DriverSign>
+    <Link>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>

@@ -8,5 +8,10 @@
 
 
 NTSTATUS GetKernelBase(PULONG pSize , PVOID *base);
+PVOID GetTextSectionOfSystemModule(PVOID ModuleBaseAddress, ULONG* TextSectionSize);
+PVOID FindUnusedMemory(BYTE* SearchSection, ULONG SectionSize, SIZE_T NeededLength);
+static PIMAGE_SECTION_HEADER GetSectionHeaderFromName(PVOID ModuleBaseAddress, const char* SectionName);
+
+
 VOID EnableWP();
 VOID DisableWP();

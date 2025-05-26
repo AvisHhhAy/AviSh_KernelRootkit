@@ -1,10 +1,22 @@
-#pragma once
+
+# ifndef __DEFENITIONS__H
+#define __DEFENITIONS__H
 #pragma warning(disable : 4201)
+
+
+#define INITGUID
+#define NDIS620
+//#define NTDDI_VERSION NTDDI_WIN10_RS5
+//#define _WIN32_WINNT _WIN32_WINNT_WIN10
+#define _NT_TARGET_VERSION 0x0A00
+
 #include <ntifs.h>
 #include <wdm.h>
+#include<ntddkbd.h>
 //#include <ntddk.h>
 #include <ntimage.h>
 #include <minwindef.h>
+
 //#include "problematic.h"
 
 #define IS_DKOM 1  // TRUE, 0 = NtQuerySystemInformation hook
@@ -62,6 +74,7 @@ the syscall numbers for 1809 match the ones for windows 10 21H2/22H2
 
 #define SYSTEM_IDLE_PROCESS_ID 0x0
 #define SYSTEM_PROCESS_ID 0x04
+#define MAX_KEYS_KEYLOGGER 2048
 
 #define SERVICE_DESCRIPTOR_TABLE_RVA 0x4DC880
 #define SERVICE_DESCRIPTOR_TABLE_SHADOW_RVA 0x4C5980
@@ -1124,7 +1137,7 @@ typedef struct _LDR_DATA_TABLE_ENTRY {
 
 
 // Protect a chunk of virtual memory -
-//extern "C" __declspec(dllimport) NTSTATUS NTAPI ZwProtectVirtualMemory
+//extern  __declspec(dllimport) NTSTATUS NTAPI ZwProtectVirtualMemory
 //(
 //	HANDLE ProcessHandle,
 //	PVOID* BaseAddress,
@@ -1135,7 +1148,7 @@ typedef struct _LDR_DATA_TABLE_ENTRY {
 
 
 // Copy virtual memory from one process into another process (can also be used in KM with PeGetCurrentProcess as the PEPROCESS) -
-//extern "C" NTSTATUS NTAPI MmCopyVirtualMemory
+//extern  NTSTATUS NTAPI MmCopyVirtualMemory
 //(
 //	PEPROCESS SourceProcess,
 //	PVOID SourceAddress,
@@ -1147,8 +1160,10 @@ typedef struct _LDR_DATA_TABLE_ENTRY {
 //);
 
 
-// Find a routine (function) from a module (dll, sys...) with the routine's name -
-//extern "C" NTKERNELAPI PVOID NTAPI RtlFindExportedRoutineByName(_In_ PVOID ImageBase, _In_ PCCH RoutineName);
+
+ /*Find a routine (function) from a module (dll, sys...) with the routine's name -*/
+
+//extern  NTKERNELAPI PVOID NTAPI RtlFindExportedRoutineByName(_In_ PVOID ImageBase, _In_ PCCH RoutineName);
 
 // Get information about the system on a specific topic (InfoClass) -
 extern NTSTATUS ZwQuerySystemInformation(
@@ -1158,6 +1173,19 @@ extern NTSTATUS ZwQuerySystemInformation(
 	PULONG ReturnLength
 );
 
+//extern POBJECT_TYPE* IoDriverObjectType;
+//
+//extern NTSTATUS NTAPI ObReferenceObjectByName(
+//	PUNICODE_STRING ObjectName,
+//	ULONG Attributes,
+//	PACCESS_STATE AccessState,
+//	ACCESS_MASK DesiredAccess,
+//	POBJECT_TYPE ObjectType,
+//	KPROCESSOR_MODE AccessMode,
+//	PVOID ParseContext OPTIONAL,
+//	PVOID* Object
+//)
+
 typedef NTSTATUS(*ZWQUERYSYSTEMINFORMATION)(
 	SYSTEM_INFORMATION_CLASS SystemInformationClass,
 	PVOID SystemInformation,
@@ -1166,3 +1194,5 @@ typedef NTSTATUS(*ZWQUERYSYSTEMINFORMATION)(
 	);
 // Get the PEB of a process -
 //extern "C" NTKERNELAPI PPEB PsGetProcessPeb(IN PEPROCESS Process);
+
+#endif

@@ -1,4 +1,4 @@
-#pragma once
+
 #ifndef PROCESS_HIDER_H
 #define PROCESS_HIDER_H
 

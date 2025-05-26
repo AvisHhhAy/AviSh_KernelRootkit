@@ -13,9 +13,13 @@ Environment:
     Kernel-mode Driver Framework
 
 --*/
+#ifndef __DRIVER__H
 
-//# include <ntddk.h>
-//# include <wdf.h>
+#define __DRIVER__H
+
+
+
+
 # include <initguid.h>
 
 # include "defenitions.h"
@@ -23,6 +27,7 @@ Environment:
 # include "ioctl.h"
 # include "dkom.h"
 # include "SSDT.h" 
+# include "keyLogger.h"
 EXTERN_C_START
 
 
@@ -31,5 +36,8 @@ EXTERN_C_START
 #define SYMLINK_NAME    L"\\DosDevices\\RootkitLink"
 
 
+ extern volatile BOOLEAN g_Unloading;
 
 EXTERN_C_END
+
+#endif // !__DRIVER__H
